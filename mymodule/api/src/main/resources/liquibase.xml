@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+ 
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog/1.9"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog/1.9
+                  http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-1.9.xsd">
+ 
+<!--     
+    	See http://wiki.openmrs.org/display/docs/Module+liquibase+File for 
+    	documentation on this file.
+    
+        See http://www.liquibase.org/manual/home#available_database_refactorings
+        for a list of supported elements and attributes
+    
+
+ 	Uncomment the changeset below if you want to make the Item class persistable, see also Item and MymoduleDaoTest -->
+	<changeSet id="create-patient-allergy-table-20260217" author="yuva">
+    <preConditions onFail="MARK_RAN">
+        <not><tableExists tableName="patient_allergy"/></not>
+    </preConditions>
+    <comment>
+        Creating the Patient Allergy table with proper OpenMRS auditing fields.
+    </comment>
+    <sql>
+        CREATE TABLE IF NOT EXISTS patient_allergy (
+            patient_allergy_id INT NOT NULL AUTO_INCREMENT,
+            patient_id INT NOT NULL,
+            uuid CHAR(38) NOT NULL,
+            allergy_name VARCHAR(255) NOT NULL,
+            severity VARCHAR(255),
+            reaction VARCHAR(255),
+            date_recorded DATE NOT NULL,
+            creator INT NOT NULL,
+            date_created DATETIME NOT NULL,
+            changed_by INT,
+            date_changed DATETIME,
+            voided TINYINT(1) NOT NULL DEFAULT 0,
+            voided_by INT,
+            date_voided DATETIME,
+            void_reason VARCHAR(255),
+            PRIMARY KEY (patient_allergy_id),
+            UNIQUE (uuid),
+            CONSTRAINT fk_patient_allergy_patient FOREIGN KEY (patient_id) 
+                REFERENCES patient(patient_id)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+    </sql>
+</changeSet>
+ 
+</databaseChangeLog>

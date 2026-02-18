@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd" >
+
+<hibernate-mapping package="org.openmrs.module.mymodule.api.model">
+    <class name="AllergyPatient" table="patient_allergy">
+        
+        <id name="id" type="int" column="patient_allergy_id">
+            <generator class="native" />
+        </id>
+        
+        <property name="uuid" column="uuid" type="java.lang.String" length="38" unique="true" not-null="true" />
+        
+        <many-to-one name="creator" column="creator" class="org.openmrs.User" not-null="true" />
+        <property name="dateCreated" column="date_created" type="java.util.Date" not-null="true" />
+        
+        <many-to-one name="changedBy" column="changed_by" class="org.openmrs.User" />
+        <property name="dateChanged" column="date_changed" type="java.util.Date" />
+
+        <many-to-one name="patient" column="patient_id" class="org.openmrs.Patient" not-null="true" />
+
+        <property name="allergyName" column="allergy_name" type="java.lang.String" length="255" not-null="true" />
+        <property name="severity" column="severity" type="java.lang.String" length="255" />
+        <property name="reaction" column="reaction" type="java.lang.String" length="255" />
+        <property name="dateRecorded" column="date_recorded" type="java.util.Date" not-null="true" />
+
+        <property name="voided" column="voided" type="java.lang.Boolean" not-null="true" />
+        <property name="dateVoided" column="date_voided" type="java.util.Date" />
+        <property name="voidReason" column="void_reason" type="java.lang.String" />
+        <many-to-one name="voidedBy" column="voided_by" class="org.openmrs.User" />
+
+    </class>
+</hibernate-mapping>

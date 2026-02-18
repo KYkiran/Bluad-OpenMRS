@@ -1,0 +1,5 @@
+# Ignore Maven/Gradle build output
+target/
+**/target/
+.vscode
+__MACOSX
